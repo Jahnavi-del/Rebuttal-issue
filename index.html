@@ -3,70 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rebuttal Issue — Indian School Debate Lab</title>
-  <style>
-    :root { --bg:#0d0e11; --card:#16181e; --text:#f5f5f7; --muted:#9ea3b0; --accent:#e8b95f; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Georgia, serif; background:var(--bg); color:var(--text); padding:28px 18px; }
-    .wrap { max-width:720px; margin:0 auto; }
-    .kicker { font-family:system-ui, sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-    h1 { font-size:clamp(2rem, 6vw, 3.4rem); margin:8px 0 10px; line-height:1.05; }
-    .sub { color:var(--muted); font-family:system-ui, sans-serif; margin-bottom:24px; }
-    .card { background:var(--card); border:1px solid #262933; border-radius:14px; padding:22px; margin-bottom:16px; }
-    .motion { font-size:1.35rem; line-height:1.4; margin:10px 0 16px; }
-    .timer { font-family:ui-monospace, monospace; font-size:2.6rem; margin:8px 0 14px; color:var(--accent); }
-    button { background:var(--accent); color:#111; border:0; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; margin-right:8px; }
-    button.ghost { background:#232732; color:var(--text); }
-  </style>
+  <title>Rebuttal Issue</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="kicker">Rebuttal Issue · Free Edition</div>
-    <h1>Sharp Rebuttals. Zero Fluff.</h1>
-    <p class="sub">Built for the Indian school debate circuit—motions, POIs, and a 3-minute speech clock.</p>
-
-    <div class="card">
-      <div class="kicker">Motion Generator</div>
-      <div class="motion" id="motionText">THW ban algorithmic feeds for under-16s in India.</div>
-      <button onclick="nextMotion()">New Motion</button>
-    </div>
-
-    <div class="card">
-      <div class="kicker">3-Minute Speech Timer</div>
-      <div class="timer" id="clock">03:00</div>
-      <button onclick="startTimer()">Start / Pause</button>
-      <button class="ghost" onclick="resetTimer()">Reset</button>
-    </div>
+  <div class="marquee">
+    <span>ISSUE 01 · INDIAN SCHOOL DEBATE ZINE · NO FLUFF · SHUFFLED MOTIONS · POI LAB ·</span>
   </div>
 
-  <script>
-    const motions = [
-      "THW ban algorithmic feeds for under-16s in India.",
-      "THBT board exams do more harm than good to creative thinkers.",
-      "THW make coding optional in senior secondary school.",
-      "THBT nationalism has no place in international sports.",
-      "THW prioritize climate adaptation over rapid GDP growth in developing nations."
-    ];
-    let mIdx = 0, sec = 180, interval = null;
-    function nextMotion() {
-      mIdx = (mIdx + 1) % motions.length;
-      document.getElementById("motionText").textContent = motions[mIdx];
-    }
-    function renderClock() {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      document.getElementById("clock").textContent = `${m}:${s}`;
-    }
-    function startTimer() {
-      if (interval) { clearInterval(interval); interval = null; return; }
-      interval = setInterval(() => {
-        if (sec > 0) { sec--; renderClock(); }
-        else { clearInterval(interval); interval = null; }
-      }, 1000);
-    }
-    function resetTimer() {
-      clearInterval(interval); interval = null; sec = 180; renderClock();
-    }
-  </script>
+  <nav class="nav">
+    <a class="logo" href="./">REBUTTAL ISSUE</a>
+    <div class="nav-links">
+      <a class="active" href="./">Cover</a>
+      <a href="./generator.html">Motion Lab</a>
+      <a href="./vault.html">Vault</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">GEN-Z DEBATE ZINE</span>
+      <h1>Speak <em>louder</em>.<br />Rebut smarter.</h1>
+      <p>Built for Indian inter-school rounds, rapid POIs, and actual podium finishes.</p>
+    </section>
+
+    <section class="grid">
+      <a class="card lime" href="./generator.html">
+        <small>01 / TOOL</small>
+        <h2>Motion Lab</h2>
+        <p>25+ shuffled motions with zero repeats + 3-minute speech clock.</p>
+      </a>
+      <a class="card pink" href="./vault.html">
+        <small>02 / RECEIPTS</small>
+        <h2>Rebuttal Vault</h2>
+        <p>Before/after rewrites, framing hooks, and POI traps.</p>
+      </a>
+      <a class="card blue" href="./generator.html">
+        <small>03 / DRILL</small>
+        <h2>Blitz Prep</h2>
+        <p>Pick a topic, hit start, and practice holding the floor.</p>
+      </a>
+    </section>
+  </main>
 </body>
 </html>
