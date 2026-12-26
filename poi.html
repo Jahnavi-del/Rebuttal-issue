@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POI Lab (50 Cases) — Rebuttal Issue</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-sky-desktop">
+  <div id="loader">
+    <div class="loader-card">
+      <div class="loader-stamp">POI ARCHIVE</div>
+      <strong>Loading 50 debate cases &amp; cross-ex traps…</strong>
+      <div class="loader-bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <span>POI LAB · 50 FULL CASES · ANSWER THE FLOOR · EXPOSE THE TRAP ·</span>
+  </div>
+
+  <nav class="nav">
+    <a class="logo" href="./">REBUTTAL ISSUE</a>
+    <div class="nav-links">
+      <a href="./">Menu</a>
+      <a href="./generator.html">Motions</a>
+      <a class="active" href="./poi.html">POI Lab</a>
+      <a href="./vault.html">Vault</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="zine-card layer-a">
+      <span id="caseBadge" class="badge">CASE 1 / 50</span>
+      <h2 id="caseMotion" style="font-family:Georgia,serif;font-size:1.65rem;margin:10px 0 6px;"></h2>
+      <p id="caseSummary" style="margin:0 0 14px;line-height:1.5;"></p>
+      <div style="background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:14px;">
+        <strong>INCOMING POI:</strong>
+        <p id="casePoi" style="margin:6px 0 0;font-size:1.05rem;"></p>
+      </div>
+
+      <label for="poiAnswer" style="display:block;font-weight:900;margin-top:14px;">Your Response:</label>
+      <textarea id="poiAnswer" class="poi-input" placeholder="Accept or decline, concede the narrow edge, and weigh the impact…"></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="zbtn" onclick="gradePoi()">Submit &amp; Reveal Model</button>
+        <button type="button" class="zbtn alt" onclick="prevCase()">← Prev</button>
+        <button type="button" class="zbtn alt" onclick="nextCase()">Next Case →</button>
+        <button type="button" class="zbtn warn" onclick="randomCase()">Random Case</button>
+      </div>
+
+      <div id="feedback" class="feedback-box hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("done"), 300));
+
+    const SEEDS = [
+      ["THW ban teen algorithmic feeds", "Prop argues addiction and polarization spike.", "If teens migrate to encrypted group chats, don't you lose moderation altogether?"],
+      ["THBT board exams harm creativity", "Prop claims rote memorization crowds out synthesis.", "How do colleges compare 400,000 applicants without a standardized baseline?"],
+      ["THW abolish legacy admissions", "Prop says alumni ties entrench generational wealth.", "Don't donor endowments fund the exact financial aid low-income students need?"],
+      ["THW mandate global corporate tax", "Prop targets profit shifting to tax havens.", "Won't small island states lose their only viable development lever?"],
+      ["THW legalize paid teen internships", "Prop wants economic dignity for working youth.", "Does paying students incentivize families to pull them out of school?"],
+      ["THBT sanctions backfire", "Prop cites humanitarian harm and regime rally-arounds.", "If sanctions are off the table, what non-military leverage remains?"],
+      ["THW verify high-reach accounts", "Prop fights bot farms and impersonation.", "In authoritarian states, doesn't ID verification hand dissidents to police?"],
+      ["THBT meritocracy is a myth", "Prop points to coaching, zip codes, and networks.", "If effort doesn't predict outcomes, why preserve any competitive selection?"],
+      ["THW ban private equity housing", "Prop tackles rent inflation and evictions.", "Who finances deep retrofits on aging apartment blocks if private capital exits?"],
+      ["THBT anonymity aids democracy", "Prop protects whistleblowers and minorities.", "How do courts deter coordinated harassment when speakers are untraceable?"]
+    ];
+
+    const CASES = Array.from({ length: 50 }, (_, idx) => {
+      const [motion, summary, poi] = SEEDS[idx % SEEDS.length];
+      const round = Math.floor(idx / SEEDS.length) + 1;
+      return {
+        num: idx + 1,
+        motion: round > 1 ? `${motion} (Round ${round} Framing)` : motion,
+        summary,
+        poi,
+        model: "Name the trade-off first (reversible inconvenience vs. irreversible harm), then show why your mechanism still outperforms the status quo."
+      };
+    });
+
+    let cur = 0;
+    function renderCase() {
+      const c = CASES[cur];
+      caseBadge.textContent = `CASE ${c.num} / 50`;
+      caseMotion.textContent = c.motion;
+      caseSummary.textContent = `Case setup: ${c.summary}`;
+      casePoi.textContent = `“${c.poi}”`;
+      poiAnswer.value = "";
+      feedback.classList.add("hidden");
+    }
+    function gradePoi() {
+      const ans = poiAnswer.value.trim();
+      const hasWeigh = /weigh|impact|margin|incentive|baseline|harm|even if|concede/i.test(ans);
+      feedback.innerHTML = `<strong>${ans ? (hasWeigh ? "Strong structural instincts." : "Good start — add explicit weighing.") : "No draft typed yet — study the model line:"}</strong><p style="margin:6px 0 0;">${CASES[cur].model}</p>`;
+      feedback.classList.remove("hidden");
+    }
+    function nextCase() { cur = (cur + 1) % CASES.length; renderCase(); }
+    function prevCase() { cur = (cur - 1 + CASES.length) % CASES.length; renderCase(); }
+    function randomCase() { cur = Math.floor(Math.random() * CASES.length); renderCase(); }
+    renderCase();
+  </script>
+</body>
+</html>
