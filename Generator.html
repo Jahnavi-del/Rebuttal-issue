@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Lab — Rebuttal Issue</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="./">REBUTTAL ISSUE</a>
+    <div class="nav-links">
+      <a href="./">Cover</a>
+      <a class="active" href="./generator.html">Motion Lab</a>
+      <a href="./vault.html">Vault</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="panel">
+      <span class="tag">MOTION GENERATOR</span>
+      <div class="motion" id="motionText">Tap "Shuffle Motion" to start.</div>
+      <div class="row">
+        <button onclick="drawMotion()">Shuffle Motion</button>
+        <button class="alt" onclick="resetDeck()">Reset Deck</button>
+      </div>
+      <p id="counter" style="margin-top:12px;font-weight:700;"></p>
+    </section>
+
+    <section class="panel">
+      <span class="tag">3-MIN SPEECH CLOCK</span>
+      <div class="timer" id="clock">03:00</div>
+      <div class="row">
+        <button onclick="toggleTimer()">Start / Pause</button>
+        <button class="cherry" onclick="resetTimer()">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ALL_MOTIONS = [
+      "THW ban algorithmic feeds for under-16s in India.",
+      "THBT board exams do more harm than good to creative thinkers.",
+      "THW make coding optional in senior secondary school.",
+      "THBT nationalism has no place in international sports.",
+      "THW prioritize climate adaptation over rapid GDP growth in developing nations.",
+      "THBT cancel culture silences nuance more than it creates accountability.",
+      "THW replace homework with project-based learning.",
+      "THBT influencer marketing exploits teens more than it empowers them.",
+      "THW mandate civic service for all university graduates.",
+      "THBT AI art should not compete in student art exhibitions.",
+      "THW abolish school uniforms in senior classes.",
+      "THBT meritocracy is a myth in competitive entrance exams.",
+      "THW legalize paid internships for high school students.",
+      "THBT luxury fashion brands have a moral duty to publish supply-chain audits.",
+      "THW cap screen time on educational tablets.",
+      "THBT voting age should be lowered to 16.",
+      "THW ban single-use packaging at music and cultural fests.",
+      "THBT debate judges reward style over substance.",
+      "THW fund public libraries before building new stadiums.",
+      "THBT anonymity online does more good than harm.",
+      "THW teach financial literacy before calculus.",
+      "THBT historical statues should be moved to museums rather than removed.",
+      "THW penalize corporations for greenwashing.",
+      "THBT gap years should be the norm before engineering degrees.",
+      "THBT soft power matters more than military alliances."
+    ];
+
+    let deck = [];
+    let sec = 180;
+    let timerId = null;
+
+    function refillDeck() {
+      deck = [...ALL_MOTIONS];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+    }
+
+    function drawMotion() {
+      if (deck.length === 0) refillDeck();
+      const motion = deck.pop();
+      document.getElementById("motionText").textContent = motion;
+      document.getElementById("counter").textContent =
+        `${ALL_MOTIONS.length - deck.length} / ${ALL_MOTIONS.length} seen this round`;
+    }
+
+    function resetDeck() {
+      refillDeck();
+      document.getElementById("motionText").textContent = "Deck reshuffled. Tap Shuffle Motion.";
+      document.getElementById("counter").textContent = `0 / ${ALL_MOTIONS.length} seen this round`;
+    }
+
+    function renderClock() {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      document.getElementById("clock").textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; return; }
+      timerId = setInterval(() => {
+        if (sec > 0) { sec--; renderClock(); }
+        else { clearInterval(timerId); timerId = null; }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerId); timerId = null; sec = 180; renderClock();
+    }
+
+    refillDeck();
+    drawMotion();
+  </script>
+</body>
+</html>
