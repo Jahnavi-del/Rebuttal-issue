@@ -1,132 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rebuttal Issue</title>
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body class="wavy-bg">
-  <!-- Full-bleed wavy cover -->
-  <section id="coverScreen">
-    <div class="cover-tools">
-      <button id="replayBtn" type="button" class="zbtn alt sm">Replay</button>
-    </div>
-
-    <div class="cover-hero">
-      <h1 id="lineOne" class="cobalt-outline-type line-one"></h1>
-      <div id="lineTwo" class="cobalt-outline-type line-two">UR ON THE RIGHT SITE</div>
-      <span id="caret" class="caret"></span>
-
-      <div class="cover-actions">
-        <button id="openMenuBtn" type="button" class="zbtn">Open Issue 01 →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stacked cream zine menu -->
-  <div id="menuScreen" class="hidden">
-    <div class="marquee">
-      <span>ISSUE 01 · WSDC &amp; HARVARD MOTIONS · 2-MIN IMPROMPTU BELL · 50 POI CASES · REBUTTAL VAULT ·</span>
-    </div>
-
-    <nav class="nav">
-      <a class="logo" href="./">REBUTTAL ISSUE</a>
-      <div class="nav-links">
-        <a class="active" href="./">Menu</a>
-        <a href="./generator.html">Motions</a>
-        <a href="./poi.html">POI Lab</a>
-        <a href="./vault.html">Vault</a>
-      </div>
-    </nav>
-
     <main class="wrap">
-      <div class="layer-stack">
-        <section class="zine-card layer-a">
-          <span class="sticker-note tr">✎</span>
-          <span class="sticker-note bl">♥</span>
-          <span class="badge">01 / WSDC &amp; HARVARD</span>
-          <a class="card-link" href="./generator.html#wsdc">
-            <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">WSDC Motion Lab</h2>
+      <div class="chapter-list">
+        <div class="chapter-step">
+          <div class="star-rail">
+            <span class="star-glyph">✶</span>
+            <div class="thin-option-pill">1. WSDC Practice</div>
+            <span class="star-glyph">✶</span>
+          </div>
+          <a class="green-box" href="./generator.html#wsdc">
+            <h2>WSDC Motion Lab</h2>
             <p>52 non-repeating circuit motions + 8-minute timer.</p>
           </a>
-        </section>
+        </div>
 
-        <section class="zine-card layer-b">
-          <span class="sticker-note tr">✦</span>
-          <span class="badge">02 / 2-MIN + BELL</span>
-          <a class="card-link" href="./generator.html#impromptu">
-            <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">Impromptu Topics</h2>
+        <div class="chapter-step">
+          <div class="star-rail">
+            <span class="star-glyph">✶</span>
+            <div class="thin-option-pill">2. Impromptu Blitz</div>
+            <span class="star-glyph">✶</span>
+          </div>
+          <a class="green-box" href="./generator.html#impromptu">
+            <h2>Impromptu Topics</h2>
             <p>Short pivot prompts with a flashing 1:00 bell to turn the court.</p>
           </a>
-        </section>
+        </div>
 
-        <section class="zine-card layer-c">
-          <span class="badge">03 / 50 CASES</span>
-          <a class="card-link" href="./poi.html">
-            <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">POI Practice</h2>
+        <div class="chapter-step">
+          <div class="star-rail">
+            <span class="star-glyph">✶</span>
+            <div class="thin-option-pill">3. POI Practice</div>
+            <span class="star-glyph">✶</span>
+          </div>
+          <a class="green-box" href="./poi.html">
+            <h2>POI Lab (50 Cases)</h2>
             <p>Full cases, incoming POIs, your typed answer, and model traps.</p>
           </a>
-        </section>
+        </div>
 
-        <section class="zine-card layer-a">
-          <span class="badge">04 / RECEIPTS</span>
-          <a class="card-link" href="./vault.html">
-            <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">Rebuttal Vault</h2>
+        <div class="chapter-step">
+          <div class="star-rail">
+            <span class="star-glyph">✶</span>
+            <div class="thin-option-pill">4. Rebuttal Vault</div>
+            <span class="star-glyph">✶</span>
+          </div>
+          <a class="green-box" href="./vault.html">
+            <h2>Rebuttal Vault</h2>
             <p>Framing hooks, burden flips, and sharp rewrites.</p>
           </a>
-        </section>
+        </div>
       </div>
     </main>
-  </div>
 
-  <script>
-    const PHRASE = "NEED DEBATE PREP HELP?";
-    const lineOne = document.getElementById("lineOne");
-    const lineTwo = document.getElementById("lineTwo");
-    const caret = document.getElementById("caret");
-    const coverScreen = document.getElementById("coverScreen");
-    const menuScreen = document.getElementById("menuScreen");
-
-    let typeTimer = null;
-    let pauseTimer = null;
-
-    function runTypewriter() {
-      clearTimeout(typeTimer);
-      clearTimeout(pauseTimer);
-      lineOne.textContent = "";
-      lineTwo.classList.remove("show");
-      caret.classList.remove("off");
-
-      let i = 0;
-      function step() {
-        lineOne.textContent = PHRASE.slice(0, i);
-        if (i < PHRASE.length) {
-          i += 1;
-          typeTimer = setTimeout(step, 85);
-        } else {
-          pauseTimer = setTimeout(() => {
-            lineTwo.classList.add("show");
-            caret.classList.add("off");
-          }, 950);
-        }
-      }
-      step();
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", runTypewriter);
-    document.getElementById("openMenuBtn").addEventListener("click", () => {
-      sessionStorage.setItem("openedMenu", "1");
-      coverScreen.classList.add("hidden");
-      menuScreen.classList.remove("hidden");
-    });
-
-    if (sessionStorage.getItem("openedMenu") === "1") {
-      coverScreen.classList.add("hidden");
-      menuScreen.classList.remove("hidden");
-    } else {
-      runTypewriter();
-    }
-  </script>
-</body>
-</html>
