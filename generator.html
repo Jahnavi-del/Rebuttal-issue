@@ -3,241 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motion Lab — Rebuttal Issue</title>
+  <title>Motions — Rebuttal Issue</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
+<body class="bg-pink-stars">
+  <div id="loader">
+    <div class="loader-card">
+      <div class="loader-stamp">MOTION DECK</div>
+      <strong>Shuffling WSDC &amp; impromptu cards…</strong>
+      <div class="loader-bar"><i></i></div>
+    </div>
+  </div>
+
   <div class="marquee">
-    <span>WSDC MOTION BANK (50+ MOTIONS) · IMPROMPTU 2-MINUTE BLITZ WITH 1:00 PIVOT BELL · NO REPEATS UNTIL DECK CLEARS ·</span>
+    <span>IMPROMPTU 2-MIN BELL AT 01:00 · WSDC 52-MOTION DECK · ZERO REPEATS ·</span>
   </div>
 
   <nav class="nav">
     <a class="logo" href="./">REBUTTAL ISSUE</a>
     <div class="nav-links">
-      <a href="./">Cover</a>
-      <a class="active" href="./generator.html">Motion Lab</a>
+      <a href="./">Menu</a>
+      <a class="active" href="./generator.html">Motions</a>
+      <a href="./poi.html">POI Lab</a>
       <a href="./vault.html">Vault</a>
     </div>
   </nav>
 
   <main class="wrap">
-    <div class="mode-tabs">
-      <button id="tabWsdc" class="tab-btn active" onclick="switchMode('wsdc')">01 · WSDC / Harvard Lab (50+)</button>
-      <button id="tabImpromptu" class="tab-btn" onclick="switchMode('impromptu')">02 · Impromptu Blitz (2-Min + Bell)</button>
+    <div class="btn-row" style="margin-bottom:16px;">
+      <button id="btnWsdc" type="button" class="zbtn" onclick="setTab('wsdc')">WSDC Lab (52)</button>
+      <button id="btnImp" type="button" class="zbtn alt" onclick="setTab('imp')">Impromptu (2-Min)</button>
     </div>
 
-    <!-- WSDC SECTION -->
-    <div id="wsdcMode">
-      <section class="panel">
-        <span class="pill-tag">WSDC · HARVARD &amp; US CIRCUIT</span>
-        <div class="motion" id="wsdcText">Tap "Shuffle Motion" to draw.</div>
-        <div class="row">
-          <button class="action" onclick="drawWsdc()">Shuffle Motion</button>
-          <button class="action alt" onclick="resetWsdcDeck()">Reset 52-Motion Deck</button>
-        </div>
-        <p id="wsdcCounter" style="margin-top:12px;font-weight:800;font-size:13px;"></p>
-      </section>
+    <section id="wsdcBox" class="zine-card layer-a">
+      <div class="pixel-cluster">
+        <span class="px" style="top:12px;right:14px;color:#ff8fb1;font-size:20px;">✦</span>
+        <span class="px" style="bottom:12px;right:20px;color:#d8ff4f;font-size:18px;">⬉</span>
+      </div>
+      <span class="badge">WSDC · HARVARD &amp; US</span>
+      <div id="wsdcMotion" class="motion-big"></div>
+      <div class="btn-row">
+        <button type="button" class="zbtn" onclick="nextWsdc()">Shuffle Motion</button>
+        <button type="button" class="zbtn alt" onclick="resetWsdc()">Reset Deck</button>
+      </div>
+      <p id="wsdcCount" style="font-weight:800;font-size:13px;margin-top:12px;"></p>
 
-      <section class="panel">
-        <span class="pill-tag">8-MINUTE WSDC CLOCK</span>
-        <div class="timer" id="wsdcClock">08:00</div>
-        <div class="row">
-          <button class="action" onclick="toggleWsdcTimer()">Start / Pause</button>
-          <button class="action cherry" onclick="resetWsdcTimer()">Reset</button>
-        </div>
-      </section>
-    </div>
+      <hr style="border:0;border-top:2.5px solid var(--ink);margin:22px 0;" />
+      <span class="badge">8-MIN CLOCK</span>
+      <div id="wsdcClock" class="clock-big">08:00</div>
+      <div class="btn-row">
+        <button type="button" class="zbtn" onclick="toggleWClock()">Start / Pause</button>
+        <button type="button" class="zbtn warn" onclick="resetWClock()">Reset</button>
+      </div>
+    </section>
 
-    <!-- IMPROMPTU SECTION -->
-    <div id="impromptuMode" class="hidden">
-      <section class="panel">
-        <span class="pill-tag">IMPROMPTU · RAPID FRAMING</span>
-        <div class="motion" id="impText">Tap "Draw Impromptu" to begin.</div>
-        <div class="row">
-          <button class="action" onclick="drawImp()">Draw Impromptu</button>
-          <button class="action alt" onclick="resetImpDeck()">Reset Deck</button>
-        </div>
-        <p id="impCounter" style="margin-top:12px;font-weight:800;font-size:13px;"></p>
-      </section>
+    <section id="impBox" class="zine-card layer-b hidden">
+      <div class="pixel-cluster">
+        <span class="px" style="top:14px;right:16px;color:#ff3b5c;font-size:22px;">♥</span>
+        <span class="px" style="bottom:14px;left:16px;color:#d8ff4f;font-size:18px;">✦</span>
+      </div>
+      <span class="badge">IMPROMPTU PIVOT</span>
+      <div id="impMotion" class="motion-big"></div>
+      <div class="btn-row">
+        <button type="button" class="zbtn" onclick="nextImp()">Draw Prompt</button>
+        <button type="button" class="zbtn alt" onclick="resetImp()">Reset Deck</button>
+      </div>
+      <p id="impCount" style="font-weight:800;font-size:13px;margin-top:12px;"></p>
 
-      <section class="panel">
-        <span class="pill-tag">2-MINUTE BLITZ CLOCK</span>
-        <div class="timer" id="impClock">02:00</div>
-        <div id="bellBanner" class="bell-alert">🔔 1:00 BELL — TURN THE COURT / PIVOT NOW</div>
-        <div class="row">
-          <button class="action" onclick="toggleImpTimer()">Start / Pause</button>
-          <button class="action cherry" onclick="resetImpTimer()">Reset</button>
-        </div>
-      </section>
-    </div>
+      <hr style="border:0;border-top:2.5px solid var(--ink);margin:22px 0;" />
+      <span class="badge">2-MIN BLITZ</span>
+      <div id="impClock" class="clock-big">02:00</div>
+      <div id="bell" class="bell">🔔 1:00 BELL — TURN THE COURT NOW</div>
+      <div class="btn-row">
+        <button type="button" class="zbtn" onclick="toggleIClock()">Start / Pause</button>
+        <button type="button" class="zbtn warn" onclick="resetIClock()">Reset</button>
+      </div>
+    </section>
   </main>
 
   <script>
-    const WSDC_MOTIONS = [
+    window.addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("done"), 300));
+    const WSDC = [
       "THW ban algorithmic recommendation feeds for users under 18.",
       "THBT developing nations should prioritize climate adaptation over rapid industrialization.",
       "THW abolish legacy admissions in elite universities.",
-      "THBT the rise of AI-generated art devalues human creativity more than it democratizes it.",
-      "THW require technology platforms to pay news publishers for featured content.",
-      "THBT the United States should significantly reduce its overseas military bases.",
-      "THW impose a global minimum corporate tax with strict enforcement sanctions.",
+      "THBT AI-generated art devalues human creativity more than it democratizes it.",
+      "THW require platforms to pay news publishers for featured content.",
+      "THBT the US should significantly reduce overseas military bases.",
+      "THW impose a global minimum corporate tax with sanctions.",
       "THBT social movements should reject corporate sponsorships.",
-      "THW allow prisoners in democratic states to vote in national elections.",
-      "THBT standardized testing entrenches inequality more than it measures merit.",
-      "THW replace sovereign debt with equity-like climate bonds for vulnerable nations.",
-      "THBT whistleblowers who leak classified national security data deserve legal immunity.",
-      "THW ban targeted political micro-advertising on social media.",
-      "THBT international sports federations should exclude countries committing severe human rights abuses.",
-      "THW cap executive compensation as a fixed ratio of the lowest-paid worker's wage.",
-      "THBT the glorification of hustle culture does more harm than good to young adults.",
-      "THW grant legal personhood to major threatened ecosystems.",
-      "THBT parliamentary systems produce more stable governance than presidential systems.",
-      "THW mandate open-source auditing for frontier artificial intelligence models.",
-      "THBT wealthy nations should open borders to climate refugees without annual quotas.",
+      "THW allow prisoners in democracies to vote.",
+      "THBT standardized testing entrenches inequality more than merit.",
+      "THW replace sovereign debt with climate bonds for vulnerable states.",
+      "THBT national-security whistleblowers deserve legal immunity.",
+      "THW ban targeted political micro-advertising online.",
+      "THBT sports federations should exclude severe rights abusers.",
+      "THW cap CEO pay as a ratio of lowest-paid worker wages.",
+      "THBT hustle culture harms young adults more than it helps.",
+      "THW grant legal personhood to threatened ecosystems.",
+      "THBT parliamentary systems outlast presidential ones.",
+      "THW mandate open-source auditing for frontier AI.",
+      "THBT wealthy states should accept climate refugees without quotas.",
       "THW abolish lifetime tenure for supreme court justices.",
       "THBT cancel culture undermines productive civic discourse.",
-      "THW subsidize public journalism to counter digital disinformation.",
-      "THBT economic sanctions hurt civilian populations more than they change regime behavior.",
-      "THW require social media companies to verify the identity of all high-reach accounts.",
-      "THBT universities should prioritize free expression over protecting students from offensive speech.",
-      "THW break up vertically integrated Big Tech conglomerates.",
-      "THBT the transition to electric vehicles alone is an inadequate response to urban emissions.",
+      "THW subsidize public journalism to fight disinformation.",
+      "THBT sanctions hurt civilians more than regimes.",
+      "THW verify identity on high-reach social accounts.",
+      "THBT universities should prioritize free expression over comfort.",
+      "THW break up vertically integrated Big Tech monopolies.",
+      "THBT EVs alone are an inadequate climate response.",
       "THW make voting mandatory in national elections.",
-      "THBT international aid should be distributed as direct cash transfers rather than state loans.",
-      "THW ban private equity firms from acquiring residential housing portfolios.",
-      "THBT space exploration budgets should be redirected toward earthly poverty alleviation.",
-      "THW penalize media outlets for amplifying demonstrably false health claims.",
-      "THBT cultural artifacts acquired during colonial eras must be unconditionally repatriated.",
-      "THW introduce a universal basic income funded by automation taxes.",
-      "THBT anonymity on the internet does more to protect democracy than to endanger it.",
-      "THW abolish jury trials in favor of professional judicial panels.",
-      "THBT global trade agreements should enforce binding labor rights clauses.",
-      "THW regulate influencer marketing targeting teenagers as strictly as broadcast advertising.",
-      "THBT compulsory national service strengthens social cohesion.",
-      "THW prohibit autonomous lethal weapons under international law.",
-      "THBT the decline of traditional print media has weakened local accountability.",
-      "THW allow cities to implement congestion pricing even if it disproportionately affects commuters.",
-      "THBT meritocratic narratives obscure structural privilege in higher education.",
-      "THW ban non-compete clauses across all white-collar industries.",
-      "THBT humanitarian intervention is justified even without UN Security Council approval.",
-      "THW eliminate grade-point averages in favor of qualitative mastery transcripts.",
-      "THBT luxury fashion houses have an ethical duty to disclose full supply-chain wages.",
-      "THW restrict foreign ownership of domestic farmland and water utilities.",
-      "THBT algorithmic hiring systems should be outlawed due to embedded bias.",
-      "THW prioritize urban density over suburban expansion to combat housing crises.",
-      "THBT soft power diplomacy is more effective than hard deterrence in the 21st century."
+      "THBT foreign aid should be direct cash transfers.",
+      "THW ban private equity from buying residential housing.",
+      "THBT space budgets should shift to poverty alleviation.",
+      "THW penalize media amplifying false health claims.",
+      "THBT colonial-era artifacts must be unconditionally repatriated.",
+      "THW fund UBI via automation taxes.",
+      "THBT online anonymity protects democracy more than harms it.",
+      "THW replace jury trials with professional panels.",
+      "THBT trade deals must enforce binding labor clauses.",
+      "THBT teen influencer ads face broadcast-level rules.",
+      "THBT compulsory national service builds cohesion.",
+      "THW prohibit autonomous lethal weapons globally.",
+      "THBT declining print media weakens local accountability.",
+      "THW allow congestion pricing despite commuter costs.",
+      "THBT meritocracy myths hide structural privilege.",
+      "THW ban non-compete clauses in white-collar work.",
+      "THBT humanitarian intervention needs no UN veto.",
+      "THW replace GPAs with mastery transcripts.",
+      "THBT luxury brands must disclose supply-chain wages.",
+      "THW restrict foreign ownership of farmland and water.",
+      "THBT algorithmic hiring systems should be outlawed.",
+      "THW prioritize urban density over suburban sprawl.",
+      "THBT soft power beats hard deterrence in this century."
     ];
-
-    const IMPROMPTU_MOTIONS = [
-      "Ambition without empathy.",
-      "Silence is a louder answer.",
-      "Should phones be banned at dinner?",
-      "Better to be feared or liked?",
-      "Why we romanticize the past.",
-      "Does perfectionism ruin creativity?",
-      "Curiosity vs. caution.",
-      "Is privacy still real online?",
-      "The price of fitting in.",
-      "When a shortcut becomes a trap.",
-      "Hard work vs. smart framing.",
-      "Can competition stay healthy?",
-      "Style matters as much as substance.",
-      "The myth of the overnight win.",
-      "Does anger ever clarify truth?",
-      "Reputation vs. character.",
-      "Why people resist change.",
-      "Alone time is underrated."
+    const IMP = [
+      "Ambition without empathy.", "Silence is a louder answer.", "Phones off at dinner?",
+      "Feared or liked?", "Romanticizing the past.", "Perfectionism ruins art.",
+      "Curiosity vs. caution.", "Is privacy real online?", "Cost of fitting in.",
+      "Shortcuts become traps.", "Grind vs. framing.", "Healthy competition?",
+      "Style equals substance.", "Myth of overnight wins.", "Does anger clarify truth?",
+      "Reputation vs. character.", "Why people fear change.", "Alone time wins."
     ];
+    const shuf = (a) => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
+    function setTab(t){
+      const w=t==="wsdc";
+      wsdcBox.classList.toggle("hidden",!w); impBox.classList.toggle("hidden",w);
+      btnWsdc.classList.toggle("alt",!w); btnImp.classList.toggle("alt",w);
+    }
+    let wDeck=shuf(WSDC), wSec=480, wId=null;
+    function nextWsdc(){ if(!wDeck.length) wDeck=shuf(WSDC); wsdcMotion.textContent=wDeck.pop(); wsdcCount.textContent=`${WSDC.length-wDeck.length}/${WSDC.length} drawn`; }
+    function resetWsdc(){ wDeck=shuf(WSDC); wsdcMotion.textContent="Deck reshuffled."; wsdcCount.textContent=`0/${WSDC.length} drawn`; }
+    const fmt=(s)=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    function toggleWClock(){ if(wId){clearInterval(wId);wId=null;return;} wId=setInterval(()=>{if(wSec>0){wSec--;wsdcClock.textContent=fmt(wSec);}else{clearInterval(wId);wId=null;}},1000); }
+    function resetWClock(){ clearInterval(wId);wId=null;wSec=480;wsdcClock.textContent="08:00"; }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+    let iDeck=shuf(IMP), iSec=120, iId=null;
+    function nextImp(){ if(!iDeck.length) iDeck=shuf(IMP); impMotion.textContent=iDeck.pop(); impCount.textContent=`${IMP.length-iDeck.length}/${IMP.length} drawn`; }
+    function resetImp(){ iDeck=shuf(IMP); impMotion.textContent="Deck reshuffled."; impCount.textContent=`0/${IMP.length} drawn`; }
+    function toggleIClock(){ if(iId){clearInterval(iId);iId=null;return;} iId=setInterval(()=>{if(iSec>0){iSec--;impClock.textContent=fmt(iSec);bell.classList.toggle("show",iSec<=60);}else{clearInterval(iId);iId=null;}},1000); }
+    function resetIClock(){ clearInterval(iId);iId=null;iSec=120;impClock.textContent="02:00";bell.classList.remove("show"); }
 
-    // Mode switching
-    function switchMode(mode) {
-      const isWsdc = mode === "wsdc";
-      document.getElementById("wsdcMode").classList.toggle("hidden", !isWsdc);
-      document.getElementById("impromptuMode").classList.toggle("hidden", isWsdc);
-      document.getElementById("tabWsdc").classList.toggle("active", isWsdc);
-      document.getElementById("tabImpromptu").classList.toggle("active", !isWsdc);
-    }
-
-    // WSDC Logic
-    let wsdcDeck = shuffle(WSDC_MOTIONS);
-    let wsdcSec = 480;
-    let wsdcTimer = null;
-
-    function drawWsdc() {
-      if (!wsdcDeck.length) wsdcDeck = shuffle(WSDC_MOTIONS);
-      document.getElementById("wsdcText").textContent = wsdcDeck.pop();
-      document.getElementById("wsdcCounter").textContent =
-        `${WSDC_MOTIONS.length - wsdcDeck.length} / ${WSDC_MOTIONS.length} drawn this cycle`;
-    }
-    function resetWsdcDeck() {
-      wsdcDeck = shuffle(WSDC_MOTIONS);
-      document.getElementById("wsdcText").textContent = "Deck reshuffled. Tap Shuffle Motion.";
-      document.getElementById("wsdcCounter").textContent = `0 / ${WSDC_MOTIONS.length} drawn this cycle`;
-    }
-    function renderWsdcClock() {
-      const m = String(Math.floor(wsdcSec / 60)).padStart(2, "0");
-      const s = String(wsdcSec % 60).padStart(2, "0");
-      document.getElementById("wsdcClock").textContent = `${m}:${s}`;
-    }
-    function toggleWsdcTimer() {
-      if (wsdcTimer) { clearInterval(wsdcTimer); wsdcTimer = null; return; }
-      wsdcTimer = setInterval(() => {
-        if (wsdcSec > 0) { wsdcSec--; renderWsdcClock(); }
-        else { clearInterval(wsdcTimer); wsdcTimer = null; }
-      }, 1000);
-    }
-    function resetWsdcTimer() {
-      clearInterval(wsdcTimer); wsdcTimer = null; wsdcSec = 480; renderWsdcClock();
-    }
-
-    // Impromptu Logic + 1:00 Flashing Bell
-    let impDeck = shuffle(IMPROMPTU_MOTIONS);
-    let impSec = 120;
-    let impTimer = null;
-
-    function drawImp() {
-      if (!impDeck.length) impDeck = shuffle(IMPROMPTU_MOTIONS);
-      document.getElementById("impText").textContent = impDeck.pop();
-      document.getElementById("impCounter").textContent =
-        `${IMPROMPTU_MOTIONS.length - impDeck.length} / ${IMPROMPTU_MOTIONS.length} drawn this cycle`;
-    }
-    function resetImpDeck() {
-      impDeck = shuffle(IMPROMPTU_MOTIONS);
-      document.getElementById("impText").textContent = "Deck reshuffled. Tap Draw Impromptu.";
-      document.getElementById("impCounter").textContent = `0 / ${IMPROMPTU_MOTIONS.length} drawn this cycle`;
-    }
-    function renderImpClock() {
-      const m = String(Math.floor(impSec / 60)).padStart(2, "0");
-      const s = String(impSec % 60).padStart(2, "0");
-      document.getElementById("impClock").textContent = `${m}:${s}`;
-      const bell = document.getElementById("bellBanner");
-      if (impSec <= 60 && impSec > 0) bell.classList.add("show");
-      else bell.classList.remove("show");
-    }
-    function toggleImpTimer() {
-      if (impTimer) { clearInterval(impTimer); impTimer = null; return; }
-      impTimer = setInterval(() => {
-        if (impSec > 0) { impSec--; renderImpClock(); }
-        else { clearInterval(impTimer); impTimer = null; }
-      }, 1000);
-    }
-    function resetImpTimer() {
-      clearInterval(impTimer); impTimer = null; impSec = 120; renderImpClock();
-    }
-
-    // Initial load
-    drawWsdc();
-    drawImp();
-    if (window.location.hash === "#impromptu") switchMode("impromptu");
+    nextWsdc(); nextImp();
+    if (location.hash === "#impromptu") setTab("imp");
   </script>
 </body>
 </html>
