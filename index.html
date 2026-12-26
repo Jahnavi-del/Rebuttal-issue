@@ -6,30 +6,28 @@
   <title>Rebuttal Issue</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="bg-stars-psy">
-  <div id="loader">
-    <div class="loader-card">
-      <div class="loader-stamp">ISSUE 01 · LOADING ZINE</div>
-      <strong>Compiling arguments, POIs &amp; clocks…</strong>
-      <div class="loader-bar"><i></i></div>
+<body class="wavy-bg">
+  <!-- Full-bleed wavy cover -->
+  <section id="coverScreen">
+    <div class="cover-tools">
+      <button id="replayBtn" type="button" class="zbtn alt sm">Replay</button>
     </div>
-  </div>
 
-  <!-- Pic 1: Computer boot screen -->
-  <section id="bootScreen">
-    <div class="crt-frame">
-      <div class="crt-screen">
-        <span class="badge">SYSTEM 98 // DEBATE.EXE</span>
-        <h1>Need debate prep?<br />You’re on the right site.</h1>
-        <button id="enterSiteBtn" type="button" class="crt-btn">▸ Click to Boot Zine</button>
+    <div class="cover-hero">
+      <h1 id="lineOne" class="cobalt-outline-type line-one"></h1>
+      <div id="lineTwo" class="cobalt-outline-type line-two">UR ON THE RIGHT SITE</div>
+      <span id="caret" class="caret"></span>
+
+      <div class="cover-actions">
+        <button id="openMenuBtn" type="button" class="zbtn">Open Issue 01 →</button>
       </div>
     </div>
   </section>
 
-  <!-- Pic 2: Layered cream stack over star-burst BG -->
-  <div id="mainApp" class="hidden">
+  <!-- Stacked cream zine menu -->
+  <div id="menuScreen" class="hidden">
     <div class="marquee">
-      <span>UNBOTHERED MUSE · ISSUE 01 · WSDC &amp; HARVARD MOTIONS · 2-MIN IMPROMPTU BELL · 50 POI CASES · REBUTTAL VAULT ·</span>
+      <span>ISSUE 01 · WSDC &amp; HARVARD MOTIONS · 2-MIN IMPROMPTU BELL · 50 POI CASES · REBUTTAL VAULT ·</span>
     </div>
 
     <nav class="nav">
@@ -45,10 +43,8 @@
     <main class="wrap">
       <div class="layer-stack">
         <section class="zine-card layer-a">
-          <div class="pixel-cluster">
-            <span class="px" style="top:12px;right:16px;font-size:22px;color:#d8ff4f;">⬉</span>
-            <span class="px" style="bottom:14px;left:18px;font-size:20px;color:#ff8fb1;">♥</span>
-          </div>
+          <span class="sticker-note tr">✎</span>
+          <span class="sticker-note bl">♥</span>
           <span class="badge">01 / WSDC &amp; HARVARD</span>
           <a class="card-link" href="./generator.html#wsdc">
             <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">WSDC Motion Lab</h2>
@@ -57,9 +53,7 @@
         </section>
 
         <section class="zine-card layer-b">
-          <div class="pixel-cluster">
-            <span class="px" style="top:14px;right:18px;font-size:20px;color:#ff3b5c;">✦</span>
-          </div>
+          <span class="sticker-note tr">✦</span>
           <span class="badge">02 / 2-MIN + BELL</span>
           <a class="card-link" href="./generator.html#impromptu">
             <h2 style="font-family:Georgia,serif;font-size:2rem;margin:10px 0 6px;">Impromptu Topics</h2>
@@ -87,19 +81,51 @@
   </div>
 
   <script>
-    window.addEventListener("load", () => {
-      setTimeout(() => document.getElementById("loader").classList.add("done"), 450);
+    const PHRASE = "NEED DEBATE PREP HELP?";
+    const lineOne = document.getElementById("lineOne");
+    const lineTwo = document.getElementById("lineTwo");
+    const caret = document.getElementById("caret");
+    const coverScreen = document.getElementById("coverScreen");
+    const menuScreen = document.getElementById("menuScreen");
+
+    let typeTimer = null;
+    let pauseTimer = null;
+
+    function runTypewriter() {
+      clearTimeout(typeTimer);
+      clearTimeout(pauseTimer);
+      lineOne.textContent = "";
+      lineTwo.classList.remove("show");
+      caret.classList.remove("off");
+
+      let i = 0;
+      function step() {
+        lineOne.textContent = PHRASE.slice(0, i);
+        if (i < PHRASE.length) {
+          i += 1;
+          typeTimer = setTimeout(step, 85);
+        } else {
+          pauseTimer = setTimeout(() => {
+            lineTwo.classList.add("show");
+            caret.classList.add("off");
+          }, 950);
+        }
+      }
+      step();
+    }
+
+    document.getElementById("replayBtn").addEventListener("click", runTypewriter);
+    document.getElementById("openMenuBtn").addEventListener("click", () => {
+      sessionStorage.setItem("openedMenu", "1");
+      coverScreen.classList.add("hidden");
+      menuScreen.classList.remove("hidden");
     });
-    const boot = document.getElementById("bootScreen");
-    const app = document.getElementById("mainApp");
-    document.getElementById("enterSiteBtn").addEventListener("click", () => {
-      sessionStorage.setItem("booted", "1");
-      boot.classList.add("hidden");
-      app.classList.remove("hidden");
-    });
-    if (sessionStorage.getItem("booted") === "1") {
-      boot.classList.add("hidden");
-      app.classList.remove("hidden");
+
+    if (sessionStorage.getItem("openedMenu") === "1") {
+      coverScreen.classList.add("hidden");
+      menuScreen.classList.remove("hidden");
+    } else {
+      runTypewriter();
     }
   </script>
 </body>
