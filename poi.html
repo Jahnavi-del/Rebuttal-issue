@@ -3,104 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>POI Lab (50 Cases) — Rebuttal Issue</title>
+  <title>POI Lab — Rebuttal Issue</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="bg-sky-desktop">
-  <div id="loader">
-    <div class="loader-card">
-      <div class="loader-stamp">POI ARCHIVE</div>
-      <strong>Loading 50 debate cases &amp; cross-ex traps…</strong>
-      <div class="loader-bar"><i></i></div>
-    </div>
-  </div>
-
-  <div class="marquee">
-    <span>POI LAB · 50 FULL CASES · ANSWER THE FLOOR · EXPOSE THE TRAP ·</span>
-  </div>
-
-  <nav class="nav">
-    <a class="logo" href="./">REBUTTAL ISSUE</a>
-    <div class="nav-links">
-      <a href="./">Menu</a>
+<body class="page-poi">
+  <div class="marquee"><span class="marquee__track">POI LAB • 15-SECOND INTERRUPTS • WEIGHING DRILLS •</span></div>
+  <header class="site-nav">
+    <a href="./index.html" class="brand-mark">REBUTTAL ISSUE</a>
+    <nav class="nav-links">
+      <a href="./index.html">Cover</a>
       <a href="./generator.html">Motions</a>
-      <a class="active" href="./poi.html">POI Lab</a>
+      <a href="./poi.html" class="is-active">POI Lab</a>
       <a href="./vault.html">Vault</a>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <main class="wrap">
-    <section class="zine-card layer-a">
-      <span id="caseBadge" class="badge">CASE 1 / 50</span>
-      <h2 id="caseMotion" style="font-family:Georgia,serif;font-size:1.65rem;margin:10px 0 6px;"></h2>
-      <p id="caseSummary" style="margin:0 0 14px;line-height:1.5;"></p>
-      <div style="background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:14px;">
-        <strong>INCOMING POI:</strong>
-        <p id="casePoi" style="margin:6px 0 0;font-size:1.05rem;"></p>
+  <main class="page-shell stack-lg">
+    <section class="zine-ticket">
+      <span class="zine-tag" id="poiTag">Case #01 • Burden Trap</span>
+      <h1 class="display-title display-title--sub" id="poiHeadline">“If your policy needs 10 years to work, why fund it now?”</h1>
+      <p id="poiContext" style="margin-top:10px;font-weight:700;">Opponent asks this during your 2nd constructive.</p>
+      <div class="lab-grid" style="margin-top:16px;">
+        <button type="button" class="panel-card panel-card--accent" onclick="gradePoi('sharp')">
+          <h3>A. Dismiss &amp; Pivot</h3>
+          <p>Flag the time horizon, give a 1-line interim metric, return to clash.</p>
+        </button>
+        <button type="button" class="panel-card" onclick="gradePoi('risky')">
+          <h3>B. Concede Delay</h3>
+          <p>Admit it takes 10 years without weighing counterfactual harm.</p>
+        </button>
       </div>
-
-      <label for="poiAnswer" style="display:block;font-weight:900;margin-top:14px;">Your Response:</label>
-      <textarea id="poiAnswer" class="poi-input" placeholder="Accept or decline, concede the narrow edge, and weigh the impact…"></textarea>
-
-      <div class="btn-row">
-        <button type="button" class="zbtn" onclick="gradePoi()">Submit &amp; Reveal Model</button>
-        <button type="button" class="zbtn alt" onclick="prevCase()">← Prev</button>
-        <button type="button" class="zbtn alt" onclick="nextCase()">Next Case →</button>
-        <button type="button" class="zbtn warn" onclick="randomCase()">Random Case</button>
+      <div id="poiVerdict" class="end-banner hidden"></div>
+      <div class="cover-actions">
+        <button type="button" id="nextPoiBtn" class="btn btn--cobalt">Next POI Case →</button>
       </div>
-
-      <div id="feedback" class="feedback-box hidden"></div>
     </section>
   </main>
 
   <script>
-    window.addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("done"), 300));
-
-    const SEEDS = [
-      ["THW ban teen algorithmic feeds", "Prop argues addiction and polarization spike.", "If teens migrate to encrypted group chats, don't you lose moderation altogether?"],
-      ["THBT board exams harm creativity", "Prop claims rote memorization crowds out synthesis.", "How do colleges compare 400,000 applicants without a standardized baseline?"],
-      ["THW abolish legacy admissions", "Prop says alumni ties entrench generational wealth.", "Don't donor endowments fund the exact financial aid low-income students need?"],
-      ["THW mandate global corporate tax", "Prop targets profit shifting to tax havens.", "Won't small island states lose their only viable development lever?"],
-      ["THW legalize paid teen internships", "Prop wants economic dignity for working youth.", "Does paying students incentivize families to pull them out of school?"],
-      ["THBT sanctions backfire", "Prop cites humanitarian harm and regime rally-arounds.", "If sanctions are off the table, what non-military leverage remains?"],
-      ["THW verify high-reach accounts", "Prop fights bot farms and impersonation.", "In authoritarian states, doesn't ID verification hand dissidents to police?"],
-      ["THBT meritocracy is a myth", "Prop points to coaching, zip codes, and networks.", "If effort doesn't predict outcomes, why preserve any competitive selection?"],
-      ["THW ban private equity housing", "Prop tackles rent inflation and evictions.", "Who finances deep retrofits on aging apartment blocks if private capital exits?"],
-      ["THBT anonymity aids democracy", "Prop protects whistleblowers and minorities.", "How do courts deter coordinated harassment when speakers are untraceable?"]
+    const cases = [
+      { tag: "Case #01 • Burden Trap", q: "“If your policy needs 10 years to work, why fund it now?”", ctx: "Opponent asks this during your 2nd constructive.", good: "A" },
+      { tag: "Case #02 • Double Bind", q: "“Either you admit compliance fails, or you concede state overreach.”", ctx: "Whip speech — 30 seconds left.", good: "A" }
     ];
-
-    const CASES = Array.from({ length: 50 }, (_, idx) => {
-      const [motion, summary, poi] = SEEDS[idx % SEEDS.length];
-      const round = Math.floor(idx / SEEDS.length) + 1;
-      return {
-        num: idx + 1,
-        motion: round > 1 ? `${motion} (Round ${round} Framing)` : motion,
-        summary,
-        poi,
-        model: "Name the trade-off first (reversible inconvenience vs. irreversible harm), then show why your mechanism still outperforms the status quo."
-      };
-    });
-
-    let cur = 0;
-    function renderCase() {
-      const c = CASES[cur];
-      caseBadge.textContent = `CASE ${c.num} / 50`;
-      caseMotion.textContent = c.motion;
-      caseSummary.textContent = `Case setup: ${c.summary}`;
-      casePoi.textContent = `“${c.poi}”`;
-      poiAnswer.value = "";
-      feedback.classList.add("hidden");
+    let idx = 0;
+    function gradePoi(choice) {
+      const box = document.getElementById("poiVerdict");
+      box.classList.remove("hidden");
+      box.innerHTML = choice === "sharp"
+        ? "<strong>Strong POI take:</strong> You neutralized the trap without surrendering framing."
+        : "<strong>Judge note:</strong> Conceding timeline without mitigation hands extension points to Opp.";
     }
-    function gradePoi() {
-      const ans = poiAnswer.value.trim();
-      const hasWeigh = /weigh|impact|margin|incentive|baseline|harm|even if|concede/i.test(ans);
-      feedback.innerHTML = `<strong>${ans ? (hasWeigh ? "Strong structural instincts." : "Good start — add explicit weighing.") : "No draft typed yet — study the model line:"}</strong><p style="margin:6px 0 0;">${CASES[cur].model}</p>`;
-      feedback.classList.remove("hidden");
-    }
-    function nextCase() { cur = (cur + 1) % CASES.length; renderCase(); }
-    function prevCase() { cur = (cur - 1 + CASES.length) % CASES.length; renderCase(); }
-    function randomCase() { cur = Math.floor(Math.random() * CASES.length); renderCase(); }
-    renderCase();
+    document.getElementById("nextPoiBtn").onclick = () => {
+      idx = (idx + 1) % cases.length;
+      document.getElementById("poiTag").textContent = cases[idx].tag;
+      document.getElementById("poiHeadline").textContent = cases[idx].q;
+      document.getElementById("poiContext").textContent = cases[idx].ctx;
+      document.getElementById("poiVerdict").classList.add("hidden");
+    };
   </script>
 </body>
 </html>
