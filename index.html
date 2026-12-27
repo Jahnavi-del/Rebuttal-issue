@@ -1,117 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rebuttal Issue — Issue 01</title>
-  <link rel="stylesheet" href="./style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuttal Issue</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#111;font-family:system-ui,sans-serif;min-height:100vh;display:grid;align-items:center}
+section{display:none;position:relative;width:min(100%,177.7vh);margin:auto;container-type:inline-size}
+section.on{display:block}
+img{width:100%;display:block;aspect-ratio:16/9}
+.oval{position:absolute;background:#f2c200;color:#fff;border:2px solid #000;border-radius:50px;padding:.6em 1.4em;font:800 max(11px,1.5cqw) system-ui;text-decoration:none;text-align:center;text-shadow:0 0 3px #000;cursor:pointer}
+.panel{position:absolute;overflow:auto;font-size:max(13px,1.55cqw);line-height:1.35;color:#111}
+.topic{font-size:max(15px,2.5cqw);font-weight:700}
+.clock{text-align:center}.clock b{display:block;font-size:8cqw}.bell{color:#c00}
+.dark{color:#f3e9c8}.dark p{margin-bottom:.6em}
+.site{position:absolute;left:64.6%;top:69.3%;width:19%;background:#f2cc27;color:#223;font:600 1.05cqw system-ui;text-decoration:none}
+textarea{width:100%;height:70%;border:0;background:none;font:inherit;resize:none}
+@media(max-width:700px){
+.panel{position:static;width:auto!important;height:auto!important;padding:14px;background:#fff}
+.dark{background:#1e1109}.clock b{font-size:64px}textarea{height:140px}
+#impromptu .oval,#wsdc .oval,#rebuttal .oval,#caseprep .oval{position:static;display:inline-block;margin:8px}
+}
+</style>
 </head>
-<body class="page-cover">
+<body>
+<script>
+// PASTE YOUR FORMSPREE LINK BETWEEN THE QUOTES
+const FORM="";
 
-  <!-- COVER / ENTRY SCREEN -->
-  <section id="coverScreen" class="cover-screen" aria-label="Cover">
-    <div class="cover-tools">
-      <button type="button" id="replayCoverBtn" class="btn btn--paper btn--sm">Replay</button>
-      <button type="button" id="jumpMenuBtn" class="btn btn--sm">Open Issue 01 →</button>
-    </div>
+const M=`ban social media for under-16s|It protects attention and sleep|What stops children using workarounds?
+make voting compulsory|Governments would have to serve every group|Is a forced vote an informed vote?
+abolish homework in primary school|Play and rest build better learners|How will pupils practise skills?
+make school uniforms optional|Clothing is self-expression|How do you limit pressure over brands?
+make public transport free|It widens access and cuts traffic|What gets cut to pay for it?
+tax sugary drinks heavily|Higher prices reduce harmful consumption|Does this punish poorer families?
+ban zoos|Animals should not be confined for entertainment|What happens to conservation?
+lower the voting age to 16|Those affected deserve a say|Why draw the line at 16?
+ban private tutoring for profit|It lets wealth buy better results|Won't it move underground?
+replace most exams with coursework|It measures steady skill|How do you stop outside help?
+require ID checks for social media|Accountability would reduce abuse|What about people who need anonymity?
+ban fast fashion advertising|Ads drive wasteful buying|How do you define fast fashion?
+introduce a four-day school week|Rest improves focus|Who looks after younger children?
+make financial literacy compulsory|Everyone has to manage money|Which subject loses time?
+ban single-use plastics|Convenience is not worth lasting pollution|Are the alternatives greener?
+give rivers legal personhood|Nature needs a voice in court|Who decides what a river wants?
+ban AI grading|Students deserve human judgement|Are human markers less biased?
+prioritise ocean cleanup over space exploration|Urgent problems on Earth come first|Why not fund both?
+ban billboard advertising|Public space should not be for sale|How will cities replace the income?
+require community service to graduate|It builds empathy|Is forced service still service?
+cap CEO pay relative to workers|Rewards should be shared fairly|Won't firms move abroad?
+ban cars from city centres|Streets become safer and cleaner|How do disabled residents get in?
+pay student athletes|They create value and take risks|What happens to smaller sports?
+abolish tipping|Workers need predictable wages|Will take-home pay fall?
+ban reality shows featuring children|Children cannot meaningfully consent|How is child acting different?
+make museums return contested artefacts|Heritage belongs with its communities|Who speaks for a vanished culture?
+ban facial recognition in public spaces|Surveillance chills freedom|What about finding missing people?
+teach a second language from age five|Early learning comes more easily|Where will teachers come from?
+abolish class rankings|Comparison harms wellbeing|How will scholarships choose?
+require labels on edited images in ads|Viewers deserve to know what is real|Do people notice labels?
+ban holiday homework|Breaks should be real breaks|Does learning slip without it?
+subsidise local news|Someone must watch local power|Can funded media stay independent?
+ban the sale of exotic pets|Demand fuels suffering and trafficking|Why not license responsible owners?
+make coding a core subject|Digital skills shape opportunity|Is coding more vital than reasoning?
+limit tourism at fragile heritage sites|Preservation must outlast profit|Who loses their livelihood?
+let students formally evaluate teachers|Learners see what inspectors miss|Won't popularity beat quality?
+ban loot boxes in games|They exploit impulse in young players|How are they unlike trading cards?
+adopt a universal basic income|Security lets people choose better|Is it affordable?
+create a youth quota in parliament|The young inherit long-term decisions|Why age and not other groups?
+ban unpaid internships|They favour those who can afford them|Will opportunities disappear?
+start school later in the morning|Teenagers learn better with more sleep|How will families adjust?
+prioritise vocational training over university expansion|Skills should match real work|Does this track poorer students?
+ban advertising aimed at children|They cannot judge persuasion well|Who funds children's content?
+require carbon labels on products|Buyers can reward cleaner firms|Can the numbers be trusted?
+create a right to disconnect after work|Rest needs a legal boundary|What about urgent jobs?
+ban company donations to political campaigns|Policy should not be for sale|Won't money find another route?
+replace textbooks with digital devices|Material stays current and light|What about distraction and access?
+make arts education compulsory until 16|Creativity is not a luxury|What if students don't want it?
+ban influencer promotion of diet products|Trust is used to sell risky promises|Where does advice end and promotion begin?
+hold developed nations liable for climate damage|Those who caused harm should pay|How would you measure each share?`.split("\n").map(l=>l.split("|"));
 
-    <div class="cover-card">
-      <span class="issue-kicker">Indian Debate Circuit • Issue 01</span>
-      <h1 id="heroLineOne" class="display-title display-title--hero"></h1>
-      <p id="heroLineTwo" class="display-title display-title--sub"></p>
+const P="The best lesson I learned by failing;Silence;A door I almost did not open;Is being busy the same as being useful?;One rule I would rewrite;Courage is ordinary;The last page;Why questions matter;A small kindness;If cities could talk;Winning is overrated;The colour of ambition;Screens and seasons;What my younger self knew;Borrowed confidence;The art of listening;Maps lie;Boredom is a gift;A word I would invent;Heroes without capes;Mistakes in permanent ink;The back bench;Time is not money;Curiosity;Home is a verb;The loudest person in the room;Starting again;An empty chair;Luck or effort?;The future is late;Rain;What trophies cannot tell you;One habit;Strangers;The power of not yet;Books versus experience;A clock with no hands;Fairness is not sameness;Nerves are information;The road with no signboard;Who writes history?;Simple is hard;My favourite argument I lost;Unfinished things;A voice worth hearing;Comfort zones;The second chance;Mirrors and windows;What technology cannot replace;One day versus day one".split(";");
 
-      <div class="cover-actions">
-        <button type="button" id="openIssueBtn" class="btn">Open Issue 01 →</button>
-        <a href="./generator.html" class="btn btn--paper">WSDC &amp; Impromptu</a>
-        <a href="./poi.html" class="btn btn--paper">POI Lab</a>
-        <a href="./vault.html" class="btn btn--paper">Rebuttal Vault</a>
-      </div>
-    </div>
-  </section>
+const a=(to,text,pos)=>`<a class="oval" href="#${to}" style="${pos}">${text}</a>`;
+const box=(l,t,w,h,c,x)=>`<div class="panel ${c}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${x}</div>`;
+const corner="right:3%;bottom:4%", menu=a("menu","Menu","right:1.5%;top:2%");
+const speak=(k,s)=>box(13,31,43,30,"topic",`<p id="${k}-t"></p>`)+box(60,31,37,34,"clock",`<b id="${k}-c"></b>`)+`<button class="oval" style="left:32%;top:63%" data-next="${k}">Next topic</button><button class="oval" style="left:72%;top:68%" data-start="${k}" data-s="${s}">Start / Stop</button>`+menu;
+const nb=k=>`<button class="oval" style="left:45%;bottom:2%" data-next="${k}">Next case</button>`;
 
-  <!-- MENU / CONTENTS SCREEN (hidden until user opens Issue 01) -->
-  <div id="menuScreen" class="hidden" aria-label="Issue Menu">
-    <div class="marquee" aria-hidden="true">
-      <span class="marquee__track">
-        REBUTTAL ISSUE 01 &nbsp;•&nbsp; WSDC MOTION LAB &nbsp;•&nbsp; IMPROMPTU BLITZ &nbsp;•&nbsp; POI PRACTICE &nbsp;•&nbsp; REBUTTAL VAULT &nbsp;•&nbsp;
-      </span>
-    </div>
+const pages={
+cover:a("about","Start →",corner),
+about:`<a class="site" href="#cover">jahnavi-del.github.io/Rebuttal-issue</a>`+a("goals","Next →",corner),
+goals:a("journey","Next →",corner),
+journey:a("menu","Get started","left:43%;top:70%"),
+menu:[["impromptu",15.4],["wsdc",32.3],["rebuttal",49.2],["caseprep",66.7]].map(([k,l])=>a(k,"Start",`left:${l}%;top:65%;width:12%`)).join("")+a("feedback","Feedback",corner),
+impromptu:speak("impromptu",120),
+wsdc:speak("wsdc",480),
+rebuttal:box(8,36,41,53,"dark",`<div id="rebuttal-t"></div>`)+box(56,36,40,53,"dark",`<div id="rebuttal-q"></div>`)+nb("rebuttal")+menu,
+caseprep:box(8,36,84,53,"dark",`<div id="caseprep-t"></div>`)+nb("caseprep")+menu,
+feedback:`<form class="panel" id="form" style="left:24%;top:23%;width:52%;height:50%"><textarea name="message" required placeholder="What did you like? What should change?"></textarea><button class="oval" style="position:static">Send</button><p id="status"></p></form>`+menu
+};
+document.body.innerHTML=Object.entries(pages).map(([id,x])=>`<section id="${id}"><img alt="${id} page">${x}</section>`).join("");
 
-    <header class="site-nav">
-      <a href="./index.html" id="backToCoverLink" class="brand-mark">REBUTTAL ISSUE</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html" class="is-active">Menu</a>
-        <a href="./generator.html">Motions</a>
-        <a href="./poi.html">POI Lab</a>
-        <a href="./vault.html">Vault</a>
-      </nav>
-    </header>
+// finds your pictures named 1_..., 2_... up to 10_...
+function place(names){
+  const imgs=document.querySelectorAll("section img");
+  names.forEach(n=>{const i=parseInt(n)-1;if(imgs[i])imgs[i].src=encodeURIComponent(n)});
+}
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem("pics"))}catch(e){}
+if(saved)place(saved);
+fetch("https://api.github.com/repos/Jahnavi-del/Rebuttal-issue/contents")
+.then(r=>r.json()).then(list=>{
+  const names=list.map(f=>f.name).filter(n=>/^\d+_\d{8}_/.test(n));
+  place(names);
+  try{localStorage.setItem("pics",JSON.stringify(names))}catch(e){}
+}).catch(()=>{});
 
-    <main class="page-shell">
-      <div class="stack-lg">
-        <section class="chapter-step">
-          <div class="section-rail">
-            <span class="rail-pill">01. WSDC Motion Lab</span>
-          </div>
-          <a href="./generator.html#wsdc" class="panel-card panel-card--accent">
-            <h2>WSDC Motion Lab</h2>
-            <p>Draw motions, lock in side prep, and run your 8-minute clock.</p>
-          </a>
-        </section>
-
-        <section class="chapter-step">
-          <div class="section-rail">
-            <span class="rail-pill">02. Impromptu Blitz</span>
-          </div>
-          <a href="./generator.html#impromptu" class="panel-card panel-card--accent">
-            <h2>Impromptu Blitz</h2>
-            <p>Rapid-fire prompts with a 2-minute prep timer and 1:00 bell.</p>
-          </a>
-        </section>
-
-        <section class="chapter-step">
-          <div class="section-rail">
-            <span class="rail-pill">03. POI Practice</span>
-          </div>
-          <a href="./poi.html" class="panel-card panel-card--accent">
-            <h2>POI Lab</h2>
-            <p>Sharpen angles, timing, and crisp one-liners under pressure.</p>
-          </a>
-        </section>
-
-        <section class="chapter-step">
-          <div class="section-rail">
-            <span class="rail-pill">04. Rebuttal Vault</span>
-          </div>
-          <a href="./vault.html" class="panel-card panel-card--accent">
-            <h2>Rebuttal Vault</h2>
-            <p>Saved structures, clash drills, and closing-speech checklists.</p>
-          </a>
-        </section>
-      </div>
-
-      <footer class="end-banner">
-        <h3>End of Contents</h3>
-        <p>Want to revisit the front cover or head straight into a drill?</p>
-        <div class="cover-actions">
-          <button type="button" id="returnCoverBtn" class="btn btn--paper">Back to Cover</button>
-          <a href="./generator.html" class="btn">Start Drilling</a>
-        </div>
-      </footer>
-    </main>
-  </div>
-
-  <script>
-    (function () {
-      const LINE_1 = "NEED DEBATE PREP HELP?";
-      const LINE_2 = "UR ON THE RIGHT SITE.";
-
-      const body = document.body;
-      const coverScreen = document.getElementById("coverScreen");
-      const menuScreen = document.getElementById("menuScreen");
-      const lineOneEl = document.getElementById("heroLineOne");
-      const lineTwoEl = document.getElementById("heroLineTwo");
-
-      let typingTimer = null;
-
-      function type
+const $=id=>document.getElementById(id), bag={}, timer={};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+let audio;
+function beep(){const o=audio.createOscillator();o.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+function reset(k){const c=$(k+"-c");if(!c)return;clearInterval(timer[k]);timer[k]=0;c.textContent=fmt(k==="wsdc"?480:120);c.className=""}
+function next(k){
+  if(!bag[k]||!bag[k].length)bag[k]=[...Array(50).keys()].sort(()=>Math.random()-.5);
+  const i=bag[k].pop(),[motion,claim,q]=M[i],t=$(k+"-t"),title="This House would "+motion+".";
+  if(k==="impromptu")t.textContent=P[i];
+  else if(k==="wsdc")t.textContent=title;
+  else if(k==="rebuttal"){
+    t.innerHTML=`<p><b>${title}</b></p><p>Proposition says: ${claim}.</p>`;
+    $("rebuttal-q").innerHTML=`<p>${q}</p><p>What must be true for this argument to work?</p><p>Even if it is true, why does it outweigh the other side?</p>`;
+  }else t.innerHTML=`<p><b>${title}</b></p><p>Starting argument: ${claim}.</p><p>Challenge to answer: ${q}</p><p>Prepare a definition, the problem, two arguments and one rebuttal.</p>`;
+  reset(k);
+}
+document.querySelectorAll("[data-next]").forEach(b=>{b.onclick=()=>next(b.dataset.next);next(b.dataset.next)});
+document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.start,c=$(k+"-c");
+  if(timer[k]){reset(k);return}
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const end=Date.now()+b.dataset.s*1000,bells=k==="wsdc"?[420,60,0]:[60,0];
+  timer[k]=setInterval(()=>{
+    const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+    c.textContent=fmt(s);
+    while(bells.length&&s<=bells[0]){bells.shift();beep();c.className="bell"}
+    if(!s)clearInterval(timer[k]);
+  },200);
+});
+function show(){
+  let id=location.hash.slice(1);
+  if(!pages[id])id="cover";
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  Object.keys(timer).forEach(reset);
+  scrollTo(0,0);
+}
+addEventListener("hashchange",show);show();
+$("form").onsubmit=async e=>{
+  e.preventDefault();
+  const st=$("status");
+  if(!FORM){st.textContent="Feedback is not connected yet.";return}
+  try{
+    const r=await fetch(FORM,{method:"POST",body:new FormData(e.target),headers:{Accept:"application/json"}});
+    if(!r.ok)throw 0;
+    e.target.reset();st.textContent="Thank you, sent!";
+  }catch(x){st.textContent="Could not send. Please try again."}
+};
+</script>
+</body>
+</html>
