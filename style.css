@@ -1,30 +1,155 @@
-/* Forest gingham + cream starburst background for the menu */
-.forest-stars-bg {
-  background-color: #26421e;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 14 L67 46 L96 36 L74 58 L104 72 L70 72 L76 104 L58 76 L34 98 L46 68 L14 64 L44 54 L28 28 L54 44 Z' fill='%23f4e89c'/%3E%3C/svg%3E"),
-    linear-gradient(90deg, rgba(16, 34, 14, 0.42) 50%, rgba(56, 92, 42, 0.35) 50%),
-    linear-gradient(180deg, rgba(16, 34, 14, 0.42) 50%, rgba(56, 92, 42, 0.35) 50%);
-  background-size: 120px 120px, 140px 140px, 140px 140px;
+:root {
+  --ink: #111114;
+  --cream: #f5efe3;
+  --cream-2: #ebe2d0;
+  --cobalt: #1648c7;
+  --lime: #d8ff4f;
 }
 
-.chapter-list {
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: var(--ink);
+}
+.hidden { display: none !important; }
+
+/* 1. Wavy cream + cobalt stripe background (appears first on open) */
+.wavy-bg {
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120' viewBox='0 0 96 120'%3E%3Cpath d='M24 0 C18 30, 30 60, 24 90 C21 105, 22 114, 24 120' fill='none' stroke='%231648c7' stroke-width='20' stroke-linecap='round'/%3E%3Cpath d='M72 0 C78 30, 66 60, 72 90 C75 105, 74 114, 72 120' fill='none' stroke='%231648c7' stroke-width='20' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 96px 120px;
+}
+
+/* Cover / start screen */
+#coverScreen {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px 22px 42px;
   display: flex;
   flex-direction: column;
-  gap: 34px;
+  justify-content: flex-end;
+}
+.cover-tools {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+.cover-hero {
+  position: relative;
+  z-index: 10;
+  max-width: 720px;
+  background: rgba(245, 239, 227, 0.9);
+  border: 3px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  border-radius: 20px;
+  padding: 24px 22px;
+}
+.cobalt-outline-type {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--cobalt);
+  -webkit-text-stroke: 1.25px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.line-one { font-size: clamp(2.4rem, 9vw, 4.8rem); min-height: 2.05em; }
+.line-two {
+  margin-top: 10px;
+  font-size: clamp(1.9rem, 7.2vw, 3.6rem);
+  min-height: 1.1em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.line-two.show { opacity: 1; transform: translateY(0); }
+.caret {
+  display: inline-block;
+  width: 0.12em;
+  height: 0.85em;
+  margin-left: 4px;
+  background: var(--cobalt);
+  border: 1px solid var(--ink);
+  vertical-align: -0.08em;
+  animation: caretBlink 0.75s steps(1) infinite;
+}
+.caret.off { display: none; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+.cover-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 2. Forest gingham + cream starburst background (menu after cover) */
+.forest-stars-bg {
+  min-height: 100vh;
+  background-color: #26421e;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M90 18 L99 66 L142 46 L110 82 L156 96 L108 104 L124 150 L88 116 L56 150 L72 104 L24 96 L70 82 L38 46 L81 66 Z' fill='%23f4e89c' fill-opacity='0.55'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(16, 34, 14, 0.45) 50%, rgba(56, 92, 42, 0.35) 50%),
+    linear-gradient(180deg, rgba(16, 34, 14, 0.45) 50%, rgba(56, 92, 42, 0.35) 50%);
+  background-size: 180px 180px, 140px 140px, 140px 140px;
 }
 
+.marquee {
+  background: var(--ink);
+  color: var(--lime);
+  padding: 9px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 3px solid var(--ink);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: tick 20s linear infinite;
+}
+@keyframes tick { to { transform: translateX(-100%); } }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: var(--cream);
+  border-bottom: 3px solid var(--ink);
+}
+.logo { text-decoration: none; color: var(--ink); font-weight: 900; font-size: 17px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+.nav-links a.active, .nav-links a:hover { background: var(--lime); }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 72px; }
+.chapter-list { display: flex; flex-direction: column; gap: 34px; }
 .chapter-step {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
-.chapter-step.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.chapter-step.visible { opacity: 1; transform: translateY(0); }
 
 .star-rail {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -38,6 +163,8 @@
   flex: 0 0 auto;
 }
 .thin-option-pill {
+  position: relative;
+  z-index: 2;
   flex: 1 1 auto;
   text-align: center;
   background: var(--cream);
@@ -52,16 +179,15 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-
 .green-box {
   display: block;
   text-decoration: none;
   color: var(--ink);
-  background: #8fd14f;
+  background: #b7e37a;
   border: 3.5px solid var(--ink);
   box-shadow: 8px 8px 0 var(--ink);
   border-radius: 20px;
-  padding: 28px 24px;
+  padding: 24px 22px;
 }
 .green-box:hover {
   background: var(--lime);
@@ -74,9 +200,19 @@
   font-size: clamp(1.7rem, 4.8vw, 2.4rem);
   line-height: 1.08;
 }
-.green-box p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-  font-weight: 600;
+.green-box p { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; }
+
+button.zbtn {
+  font: inherit;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 11px 18px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  cursor: pointer;
 }
+button.zbtn.alt { background: var(--cream); }
+button.zbtn.sm { padding: 7px 13px; font-size: 12px; }
