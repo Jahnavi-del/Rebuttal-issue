@@ -3,156 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rebuttal Issue</title>
+  <title>Rebuttal Issue — Issue 01</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="wavy-bg">
-  <!-- Full-bleed wavy cover -->
-  <section id="coverScreen">
+<body class="page-cover">
+
+  <!-- COVER / ENTRY SCREEN -->
+  <section id="coverScreen" class="cover-screen" aria-label="Cover">
     <div class="cover-tools">
-      <button id="replayBtn" type="button" class="zbtn alt sm">Replay</button>
+      <button type="button" id="replayCoverBtn" class="btn btn--paper btn--sm">Replay</button>
+      <button type="button" id="jumpMenuBtn" class="btn btn--sm">Open Issue 01 →</button>
     </div>
 
-    <div class="cover-hero">
-      <h1 id="lineOne" class="cobalt-outline-type line-one"></h1>
-      <div id="lineTwo" class="cobalt-outline-type line-two">UR ON THE RIGHT SITE</div>
-      <span id="caret" class="caret"></span>
+    <div class="cover-card">
+      <span class="issue-kicker">Indian Debate Circuit • Issue 01</span>
+      <h1 id="heroLineOne" class="display-title display-title--hero"></h1>
+      <p id="heroLineTwo" class="display-title display-title--sub"></p>
 
       <div class="cover-actions">
-        <button id="openMenuBtn" type="button" class="zbtn">Open Issue 01 →</button>
+        <button type="button" id="openIssueBtn" class="btn">Open Issue 01 →</button>
+        <a href="./generator.html" class="btn btn--paper">WSDC &amp; Impromptu</a>
+        <a href="./poi.html" class="btn btn--paper">POI Lab</a>
+        <a href="./vault.html" class="btn btn--paper">Rebuttal Vault</a>
       </div>
     </div>
   </section>
 
-  <!-- Forest-stars scroll menu -->
-  <div id="menuScreen" class="forest-stars-bg hidden" style="min-height:100vh;">
-    <div class="marquee">
-      <span>ISSUE 01 · WSDC &amp; HARVARD MOTIONS · 2-MIN IMPROMPTU BELL · 50 POI CASES · REBUTTAL VAULT ·</span>
+  <!-- MENU / CONTENTS SCREEN (hidden until user opens Issue 01) -->
+  <div id="menuScreen" class="hidden" aria-label="Issue Menu">
+    <div class="marquee" aria-hidden="true">
+      <span class="marquee__track">
+        REBUTTAL ISSUE 01 &nbsp;•&nbsp; WSDC MOTION LAB &nbsp;•&nbsp; IMPROMPTU BLITZ &nbsp;•&nbsp; POI PRACTICE &nbsp;•&nbsp; REBUTTAL VAULT &nbsp;•&nbsp;
+      </span>
     </div>
 
-    <nav class="nav">
-      <a class="logo" href="./">REBUTTAL ISSUE</a>
-      <div class="nav-links">
-        <a class="active" href="./">Menu</a>
+    <header class="site-nav">
+      <a href="./index.html" id="backToCoverLink" class="brand-mark">REBUTTAL ISSUE</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html" class="is-active">Menu</a>
         <a href="./generator.html">Motions</a>
         <a href="./poi.html">POI Lab</a>
         <a href="./vault.html">Vault</a>
-      </div>
-    </nav>
+      </nav>
+    </header>
 
-    <main class="wrap">
-      <div class="chapter-list">
-        <div class="chapter-step">
-          <div class="star-rail">
-            <span class="star-glyph">✶</span>
-            <div class="thin-option-pill">1. WSDC Practice</div>
-            <span class="star-glyph">✶</span>
+    <main class="page-shell">
+      <div class="stack-lg">
+        <section class="chapter-step">
+          <div class="section-rail">
+            <span class="rail-pill">01. WSDC Motion Lab</span>
           </div>
-          <a class="green-box" href="./generator.html#wsdc">
+          <a href="./generator.html#wsdc" class="panel-card panel-card--accent">
             <h2>WSDC Motion Lab</h2>
-            <p>52 non-repeating circuit motions + 8-minute timer.</p>
+            <p>Draw motions, lock in side prep, and run your 8-minute clock.</p>
           </a>
-        </div>
+        </section>
 
-        <div class="chapter-step">
-          <div class="star-rail">
-            <span class="star-glyph">✶</span>
-            <div class="thin-option-pill">2. Impromptu Blitz</div>
-            <span class="star-glyph">✶</span>
+        <section class="chapter-step">
+          <div class="section-rail">
+            <span class="rail-pill">02. Impromptu Blitz</span>
           </div>
-          <a class="green-box" href="./generator.html#impromptu">
-            <h2>Impromptu Topics</h2>
-            <p>Short pivot prompts with a flashing 1:00 bell to turn the court.</p>
+          <a href="./generator.html#impromptu" class="panel-card panel-card--accent">
+            <h2>Impromptu Blitz</h2>
+            <p>Rapid-fire prompts with a 2-minute prep timer and 1:00 bell.</p>
           </a>
-        </div>
+        </section>
 
-        <div class="chapter-step">
-          <div class="star-rail">
-            <span class="star-glyph">✶</span>
-            <div class="thin-option-pill">3. POI Practice</div>
-            <span class="star-glyph">✶</span>
+        <section class="chapter-step">
+          <div class="section-rail">
+            <span class="rail-pill">03. POI Practice</span>
           </div>
-          <a class="green-box" href="./poi.html">
-            <h2>POI Lab (50 Cases)</h2>
-            <p>Full cases, incoming POIs, your typed answer, and model traps.</p>
+          <a href="./poi.html" class="panel-card panel-card--accent">
+            <h2>POI Lab</h2>
+            <p>Sharpen angles, timing, and crisp one-liners under pressure.</p>
           </a>
-        </div>
+        </section>
 
-        <div class="chapter-step">
-          <div class="star-rail">
-            <span class="star-glyph">✶</span>
-            <div class="thin-option-pill">4. Rebuttal Vault</div>
-            <span class="star-glyph">✶</span>
+        <section class="chapter-step">
+          <div class="section-rail">
+            <span class="rail-pill">04. Rebuttal Vault</span>
           </div>
-          <a class="green-box" href="./vault.html">
+          <a href="./vault.html" class="panel-card panel-card--accent">
             <h2>Rebuttal Vault</h2>
-            <p>Framing hooks, burden flips, and sharp rewrites.</p>
+            <p>Saved structures, clash drills, and closing-speech checklists.</p>
           </a>
-        </div>
+        </section>
       </div>
+
+      <footer class="end-banner">
+        <h3>End of Contents</h3>
+        <p>Want to revisit the front cover or head straight into a drill?</p>
+        <div class="cover-actions">
+          <button type="button" id="returnCoverBtn" class="btn btn--paper">Back to Cover</button>
+          <a href="./generator.html" class="btn">Start Drilling</a>
+        </div>
+      </footer>
     </main>
   </div>
 
   <script>
-    const PHRASE = "NEED DEBATE PREP HELP?";
-    const lineOne = document.getElementById("lineOne");
-    const lineTwo = document.getElementById("lineTwo");
-    const caret = document.getElementById("caret");
-    const coverScreen = document.getElementById("coverScreen");
-    const menuScreen = document.getElementById("menuScreen");
+    (function () {
+      const LINE_1 = "NEED DEBATE PREP HELP?";
+      const LINE_2 = "UR ON THE RIGHT SITE.";
 
-    let typeTimer = null;
-    let pauseTimer = null;
+      const body = document.body;
+      const coverScreen = document.getElementById("coverScreen");
+      const menuScreen = document.getElementById("menuScreen");
+      const lineOneEl = document.getElementById("heroLineOne");
+      const lineTwoEl = document.getElementById("heroLineTwo");
 
-    function runTypewriter() {
-      clearTimeout(typeTimer);
-      clearTimeout(pauseTimer);
-      lineOne.textContent = "";
-      lineTwo.classList.remove("show");
-      caret.classList.remove("off");
+      let typingTimer = null;
 
-      let i = 0;
-      function step() {
-        lineOne.textContent = PHRASE.slice(0, i);
-        if (i < PHRASE.length) {
-          i += 1;
-          typeTimer = setTimeout(step, 85);
-        } else {
-          pauseTimer = setTimeout(() => {
-            lineTwo.classList.add("show");
-            caret.classList.add("off");
-          }, 950);
-        }
-      }
-      step();
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", runTypewriter);
-    document.getElementById("openMenuBtn").addEventListener("click", () => {
-      sessionStorage.setItem("openedMenu", "1");
-      coverScreen.classList.add("hidden");
-      menuScreen.classList.remove("hidden");
-    });
-
-    if (sessionStorage.getItem("openedMenu") === "1") {
-      coverScreen.classList.add("hidden");
-      menuScreen.classList.remove("hidden");
-    } else {
-      runTypewriter();
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".chapter-step").forEach((el) => observer.observe(el));
-  </script>
-</body>
-</html>
+      function type
