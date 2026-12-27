@@ -3,169 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motions — Rebuttal Issue</title>
+  <title>WSDC &amp; Impromptu Lab — Rebuttal Issue</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body class="bg-pink-stars">
-  <div id="loader">
-    <div class="loader-card">
-      <div class="loader-stamp">MOTION DECK</div>
-      <strong>Shuffling WSDC &amp; impromptu cards…</strong>
-      <div class="loader-bar"><i></i></div>
-    </div>
-  </div>
-
-  <div class="marquee">
-    <span>IMPROMPTU 2-MIN BELL AT 01:00 · WSDC 52-MOTION DECK · ZERO REPEATS ·</span>
-  </div>
-
-  <nav class="nav">
-    <a class="logo" href="./">REBUTTAL ISSUE</a>
-    <div class="nav-links">
-      <a href="./">Menu</a>
-      <a class="active" href="./generator.html">Motions</a>
+<body class="page-generator">
+  <div class="marquee"><span class="marquee__track">WSDC MOTION DECK • 8-MIN PREP • IMPROMPTU 2-MIN BLITZ • 1:00 BELL •</span></div>
+  <header class="site-nav">
+    <a href="./index.html" class="brand-mark">REBUTTAL ISSUE</a>
+    <nav class="nav-links">
+      <a href="./index.html">Cover</a>
+      <a href="./generator.html" class="is-active">Motions</a>
       <a href="./poi.html">POI Lab</a>
       <a href="./vault.html">Vault</a>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <main class="wrap">
-    <div class="btn-row" style="margin-bottom:16px;">
-      <button id="btnWsdc" type="button" class="zbtn" onclick="setTab('wsdc')">WSDC Lab (52)</button>
-      <button id="btnImp" type="button" class="zbtn alt" onclick="setTab('imp')">Impromptu (2-Min)</button>
-    </div>
-
-    <section id="wsdcBox" class="zine-card layer-a">
-      <div class="pixel-cluster">
-        <span class="px" style="top:12px;right:14px;color:#ff8fb1;font-size:20px;">✦</span>
-        <span class="px" style="bottom:12px;right:20px;color:#d8ff4f;font-size:18px;">⬉</span>
-      </div>
-      <span class="badge">WSDC · HARVARD &amp; US</span>
-      <div id="wsdcMotion" class="motion-big"></div>
-      <div class="btn-row">
-        <button type="button" class="zbtn" onclick="nextWsdc()">Shuffle Motion</button>
-        <button type="button" class="zbtn alt" onclick="resetWsdc()">Reset Deck</button>
-      </div>
-      <p id="wsdcCount" style="font-weight:800;font-size:13px;margin-top:12px;"></p>
-
-      <hr style="border:0;border-top:2.5px solid var(--ink);margin:22px 0;" />
-      <span class="badge">8-MIN CLOCK</span>
-      <div id="wsdcClock" class="clock-big">08:00</div>
-      <div class="btn-row">
-        <button type="button" class="zbtn" onclick="toggleWClock()">Start / Pause</button>
-        <button type="button" class="zbtn warn" onclick="resetWClock()">Reset</button>
+  <main class="page-shell stack-lg">
+    <section class="zine-ticket" id="wsdc">
+      <span class="zine-tag">WSDC Motion Lab</span>
+      <h1 class="display-title display-title--sub">Draw a Motion</h1>
+      <p id="wsdcMotion" class="panel-card" style="margin-top:12px;">THW ban algorithmic feeds for under-16s.</p>
+      <div class="cover-actions">
+        <button type="button" id="nextWsdcBtn" class="btn">New WSDC Motion</button>
+        <button type="button" id="flipSideBtn" class="btn btn--paper">Side: PROP</button>
       </div>
     </section>
 
-    <section id="impBox" class="zine-card layer-b hidden">
-      <div class="pixel-cluster">
-        <span class="px" style="top:14px;right:16px;color:#ff3b5c;font-size:22px;">♥</span>
-        <span class="px" style="bottom:14px;left:16px;color:#d8ff4f;font-size:18px;">✦</span>
-      </div>
-      <span class="badge">IMPROMPTU PIVOT</span>
-      <div id="impMotion" class="motion-big"></div>
-      <div class="btn-row">
-        <button type="button" class="zbtn" onclick="nextImp()">Draw Prompt</button>
-        <button type="button" class="zbtn alt" onclick="resetImp()">Reset Deck</button>
-      </div>
-      <p id="impCount" style="font-weight:800;font-size:13px;margin-top:12px;"></p>
-
-      <hr style="border:0;border-top:2.5px solid var(--ink);margin:22px 0;" />
-      <span class="badge">2-MIN BLITZ</span>
-      <div id="impClock" class="clock-big">02:00</div>
-      <div id="bell" class="bell">🔔 1:00 BELL — TURN THE COURT NOW</div>
-      <div class="btn-row">
-        <button type="button" class="zbtn" onclick="toggleIClock()">Start / Pause</button>
-        <button type="button" class="zbtn warn" onclick="resetIClock()">Reset</button>
+    <section class="zine-ticket" id="impromptu">
+      <span class="zine-tag">Impromptu Blitz • 2:00 Clock</span>
+      <h2>Prompt &amp; Bell Timer</h2>
+      <p id="impPrompt" style="font-weight:800;">“The hardest part of winning isn't the rebuttal.”</p>
+      <div id="clockDisplay" class="timer-readout">02:00</div>
+      <div class="cover-actions">
+        <button type="button" id="startClockBtn" class="btn">Start / Bell</button>
+        <button type="button" id="nextImpBtn" class="btn btn--paper">Next Prompt</button>
       </div>
     </section>
   </main>
 
   <script>
-    window.addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("done"), 300));
-    const WSDC = [
-      "THW ban algorithmic recommendation feeds for users under 18.",
-      "THBT developing nations should prioritize climate adaptation over rapid industrialization.",
-      "THW abolish legacy admissions in elite universities.",
-      "THBT AI-generated art devalues human creativity more than it democratizes it.",
-      "THW require platforms to pay news publishers for featured content.",
-      "THBT the US should significantly reduce overseas military bases.",
-      "THW impose a global minimum corporate tax with sanctions.",
-      "THBT social movements should reject corporate sponsorships.",
-      "THW allow prisoners in democracies to vote.",
-      "THBT standardized testing entrenches inequality more than merit.",
-      "THW replace sovereign debt with climate bonds for vulnerable states.",
-      "THBT national-security whistleblowers deserve legal immunity.",
-      "THW ban targeted political micro-advertising online.",
-      "THBT sports federations should exclude severe rights abusers.",
-      "THW cap CEO pay as a ratio of lowest-paid worker wages.",
-      "THBT hustle culture harms young adults more than it helps.",
-      "THW grant legal personhood to threatened ecosystems.",
-      "THBT parliamentary systems outlast presidential ones.",
-      "THW mandate open-source auditing for frontier AI.",
-      "THBT wealthy states should accept climate refugees without quotas.",
-      "THW abolish lifetime tenure for supreme court justices.",
-      "THBT cancel culture undermines productive civic discourse.",
-      "THW subsidize public journalism to fight disinformation.",
-      "THBT sanctions hurt civilians more than regimes.",
-      "THW verify identity on high-reach social accounts.",
-      "THBT universities should prioritize free expression over comfort.",
-      "THW break up vertically integrated Big Tech monopolies.",
-      "THBT EVs alone are an inadequate climate response.",
-      "THW make voting mandatory in national elections.",
-      "THBT foreign aid should be direct cash transfers.",
-      "THW ban private equity from buying residential housing.",
-      "THBT space budgets should shift to poverty alleviation.",
-      "THW penalize media amplifying false health claims.",
-      "THBT colonial-era artifacts must be unconditionally repatriated.",
-      "THW fund UBI via automation taxes.",
-      "THBT online anonymity protects democracy more than harms it.",
-      "THW replace jury trials with professional panels.",
-      "THBT trade deals must enforce binding labor clauses.",
-      "THBT teen influencer ads face broadcast-level rules.",
-      "THBT compulsory national service builds cohesion.",
-      "THW prohibit autonomous lethal weapons globally.",
-      "THBT declining print media weakens local accountability.",
-      "THW allow congestion pricing despite commuter costs.",
-      "THBT meritocracy myths hide structural privilege.",
-      "THW ban non-compete clauses in white-collar work.",
-      "THBT humanitarian intervention needs no UN veto.",
-      "THW replace GPAs with mastery transcripts.",
-      "THBT luxury brands must disclose supply-chain wages.",
-      "THW restrict foreign ownership of farmland and water.",
-      "THBT algorithmic hiring systems should be outlawed.",
-      "THW prioritize urban density over suburban sprawl.",
-      "THBT soft power beats hard deterrence in this century."
+    const motions = [
+      "THW ban algorithmic feeds for under-16s.",
+      "THBT developing nations should prioritize climate reparations over debt relief.",
+      "THW require mandatory civic service before university entry."
     ];
-    const IMP = [
-      "Ambition without empathy.", "Silence is a louder answer.", "Phones off at dinner?",
-      "Feared or liked?", "Romanticizing the past.", "Perfectionism ruins art.",
-      "Curiosity vs. caution.", "Is privacy real online?", "Cost of fitting in.",
-      "Shortcuts become traps.", "Grind vs. framing.", "Healthy competition?",
-      "Style equals substance.", "Myth of overnight wins.", "Does anger clarify truth?",
-      "Reputation vs. character.", "Why people fear change.", "Alone time wins."
+    const prompts = [
+      "“The hardest part of winning isn't the rebuttal.”",
+      "“Silence is sometimes the sharpest POI.”",
+      "“Fairness beats cleverness in finals.”"
     ];
-    const shuf = (a) => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
-    function setTab(t){
-      const w=t==="wsdc";
-      wsdcBox.classList.toggle("hidden",!w); impBox.classList.toggle("hidden",w);
-      btnWsdc.classList.toggle("alt",!w); btnImp.classList.toggle("alt",w);
+    let mIdx = 0, pIdx = 0, prop = true, secs = 120, interval = null;
+
+    document.getElementById("nextWsdcBtn").onclick = () => {
+      mIdx = (mIdx + 1) % motions.length;
+      document.getElementById("wsdcMotion").textContent = motions[mIdx];
+    };
+    document.getElementById("flipSideBtn").onclick = (e) => {
+      prop = !prop;
+      e.target.textContent = prop ? "Side: PROP" : "Side: OPP";
+    };
+    document.getElementById("nextImpBtn").onclick = () => {
+      pIdx = (pIdx + 1) % prompts.length;
+      document.getElementById("impPrompt").textContent = prompts[pIdx];
+      clearInterval(interval); interval = null; secs = 120; renderClock();
+    };
+    function renderClock() {
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      document.getElementById("clockDisplay").textContent = `${m}:${s}`;
     }
-    let wDeck=shuf(WSDC), wSec=480, wId=null;
-    function nextWsdc(){ if(!wDeck.length) wDeck=shuf(WSDC); wsdcMotion.textContent=wDeck.pop(); wsdcCount.textContent=`${WSDC.length-wDeck.length}/${WSDC.length} drawn`; }
-    function resetWsdc(){ wDeck=shuf(WSDC); wsdcMotion.textContent="Deck reshuffled."; wsdcCount.textContent=`0/${WSDC.length} drawn`; }
-    const fmt=(s)=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-    function toggleWClock(){ if(wId){clearInterval(wId);wId=null;return;} wId=setInterval(()=>{if(wSec>0){wSec--;wsdcClock.textContent=fmt(wSec);}else{clearInterval(wId);wId=null;}},1000); }
-    function resetWClock(){ clearInterval(wId);wId=null;wSec=480;wsdcClock.textContent="08:00"; }
-
-    let iDeck=shuf(IMP), iSec=120, iId=null;
-    function nextImp(){ if(!iDeck.length) iDeck=shuf(IMP); impMotion.textContent=iDeck.pop(); impCount.textContent=`${IMP.length-iDeck.length}/${IMP.length} drawn`; }
-    function resetImp(){ iDeck=shuf(IMP); impMotion.textContent="Deck reshuffled."; impCount.textContent=`0/${IMP.length} drawn`; }
-    function toggleIClock(){ if(iId){clearInterval(iId);iId=null;return;} iId=setInterval(()=>{if(iSec>0){iSec--;impClock.textContent=fmt(iSec);bell.classList.toggle("show",iSec<=60);}else{clearInterval(iId);iId=null;}},1000); }
-    function resetIClock(){ clearInterval(iId);iId=null;iSec=120;impClock.textContent="02:00";bell.classList.remove("show"); }
-
-    nextWsdc(); nextImp();
-    if (location.hash === "#impromptu") setTab("imp");
+    document.getElementById("startClockBtn").onclick = () => {
+      if (interval) return;
+      interval = setInterval(() => {
+        if (secs > 0) secs -= 1;
+        renderClock();
+        if (secs === 60) document.getElementById("clockDisplay").style.color = "#ff7b54";
+        if (secs === 0) { clearInterval(interval); interval = null; }
+      }, 1000);
+    };
   </script>
 </body>
 </html>
